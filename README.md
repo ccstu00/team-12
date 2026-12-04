@@ -49,10 +49,10 @@ The server should be on http://localhost:3000 in your browser.
 
 ### Admin Account
 
-1. Create an account using the sign up instructions
-2. Connect to MongoDB by running mongo-dev in the terminal
-3. Update the existing user's role with db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } }), replacing admin@example.com with the email used in step 1
-4. Verify using db.users.findOne({ email: "admin@example.com" })
+1. Go to .env file, changing the admin email and password to your choosing
+   (Current placeholder are: email: abc@gmail.com, password: 123)
+2. Create an admin credential with this command: npm run seed
+3. Try logging in through the app with the newly created account
 
 ### Posting a listing:
 
