@@ -20,4 +20,4 @@ Just showed Claude the system diagram against our file structure to make sure ev
 
 ## Sprint 5:
 
-Showed CLaude postListing.ejs with the ownerEmail entry added in the description. Checked if it was okay and if there was a way to make the email clickable and was able to make the email clickable with 'mailto:'
+Showed CLaude postListing.ejs with the ownerEmail entry added in the description. Checked if it was okay and if there was a way to make the email clickable and was able to make the email clickable with 'mailto:'. But it didn't even work so I reverted back to original just plain text for the email.

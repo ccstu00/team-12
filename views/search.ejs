@@ -31,6 +31,9 @@
           <%= entry.listing %>
           <%= entry.amount %>
           <%= entry.description %>
+          <% if (entry.ownerEmail) { %>
+            Posted by <%= entry.ownerEmail %>
+          <% } %>
           </li>
         <% }); %>
       </ul>

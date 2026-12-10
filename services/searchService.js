@@ -1,6 +1,7 @@
 import { Ok, Err } from "../result.js";
 import { getAll } from "../repositories/searchRepository.js";
 import { toEntryDto } from "../dtos/entryDto.js";
+import * as usersRepository from "../repositories/usersRepository.js";
 
 const validateQuery = (q = "") => {
   if (typeof q !== "string")
@@ -19,5 +20,15 @@ export const searchListings = async (q) => {
       entry.listing?.toLowerCase().includes(search) ||
       entry.description?.toLowerCase().includes(search),
   );
-  return Ok(matches.map(toEntryDto));
+  const owners = await usersRepository.findEmailsByIds(
+    matches.map((entry) => entry.ownerId),
+  );
+  return Ok(
+    matches.map((entry) => {
+      const owner = owners.find(
+        (u) => u._id.toString() === entry.ownerId?.toString(),
+      );
+      return { ...toEntryDto(entry), ownerEmail: owner?.email };
+    }),
+  );
 };
