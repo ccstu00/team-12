@@ -17,3 +17,7 @@ I showed claude the tests I wrote, searchService.js, and the criteria for the te
 ## Sprint 4:
 
 Just showed Claude the system diagram against our file structure to make sure everything was mapped properly and accounted for.
+
+## Sprint 5:
+
+Showed CLaude postListing.ejs with the ownerEmail entry added in the description. Checked if it was okay and if there was a way to make the email clickable and was able to make the email clickable with 'mailto:'

@@ -12,8 +12,7 @@ import { toEntryDto, toEntryView } from "../dtos/entryDto.js";
 // ---------------
 
 // toFixed clears float error first: 19.99 * 100 is 1998.9999999999998
-const truncateToCents = (n) =>
-  Math.trunc(Number((n * 100).toFixed(6))) / 100;
+const truncateToCents = (n) => Math.trunc(Number((n * 100).toFixed(6))) / 100;
 
 const validateEntry = ({ listing, amount, description = "" } = {}) => {
   if (!listing) return Err({ status: 400, message: "listing is required" });
@@ -54,14 +53,21 @@ export const listEntries = async () => (await getAll()).map(toEntryDto);
 // updateEntry and deleteEntry below still answer 403 on their own.
 export const listEntriesForPage = async (actor) => {
   const admin = await isAdmin(actor);
-  return (await getAll()).map((entry) =>
-    toEntryView(entry, canChange(entry, actor, admin)),
+  const entries = await getAll();
+  const owners = await usersRepository.findEmailsByIds(
+    entries.map((entry) => entry.ownerId),
   );
+  return entries.map((entry) => {
+    const owner = owners.find(
+      (u) => u._id.toString() === entry.ownerId?.toString(),
+    );
+    return toEntryView(entry, canChange(entry, actor, admin), owner?.email);
+  });
 };
 
 // The owner always comes from the logged-in user, never from the request body.
 export const createEntry = async (data, actor) => {
-// ---------------
+  // ---------------
   const result = validateEntry(data);
   if (!result.ok) return result;
   // ---------------
@@ -71,12 +77,15 @@ export const createEntry = async (data, actor) => {
 
 // ---------------
 export const updateEntry = async (id, data, actor) => {
-// ---------------
+  // ---------------
   const existing = await findById(id);
   if (!existing) return Err({ status: 404, message: "Entry not found" });
   // ---------------
   if (!(await isOwnerOrAdmin(existing, actor.id))) {
-    return Err({ status: 403, message: "You do not have permission to modify this listing" });
+    return Err({
+      status: 403,
+      message: "You do not have permission to modify this listing",
+    });
   }
   // ---------------
 
@@ -87,12 +96,15 @@ export const updateEntry = async (id, data, actor) => {
 
 // ---------------
 export const deleteEntry = async (id, actor) => {
-// ---------------
+  // ---------------
   const existing = await findById(id);
   if (!existing) return Err({ status: 404, message: "Entry not found" });
   // ---------------
   if (!(await isOwnerOrAdmin(existing, actor.id))) {
-    return Err({ status: 403, message: "You do not have permission to delete this listing" });
+    return Err({
+      status: 403,
+      message: "You do not have permission to delete this listing",
+    });
   }
   // ---------------
   await removeById(id);
