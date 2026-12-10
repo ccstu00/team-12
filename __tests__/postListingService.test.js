@@ -14,6 +14,7 @@ jest.unstable_mockModule("../repositories/usersRepository.js", () => ({
   findByEmail: jest.fn(),
   findById: jest.fn(),
   create: jest.fn(),
+  findEmailsByIds: jest.fn(async () => []),
 }));
 
 // ---------------

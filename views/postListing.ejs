@@ -46,6 +46,9 @@
             <h2 class="text-lg font-semibold"><%= entry.listing %></h2>
             <p><%= entry.amount %></p>
             <p><%= entry.description %></p>
+            <% if (entry.ownerEmail) { %>
+              <p>Posted by <%= entry.ownerEmail %></p>
+            <% } %>
             <%# --------------- %>
             <%# Only the owner (or an admin) sees these. Hiding them is a courtesy:
                 the service still answers 403 to anyone else who sends the request. %>

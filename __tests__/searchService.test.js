@@ -4,6 +4,10 @@ jest.unstable_mockModule("../repositories/searchRepository.js", () => ({
   getAll: jest.fn(),
 }));
 
+jest.unstable_mockModule("../repositories/usersRepository.js", () => ({
+  findEmailsByIds: jest.fn(async () => []),
+}));
+
 const { searchListings } = await import("../services/searchService.js");
 const { getAll } = await import("../repositories/searchRepository.js");
 
