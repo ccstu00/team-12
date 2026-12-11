@@ -336,8 +336,10 @@ Controller        authController    (starts the session on signup and login,
 Service           authService       (bcrypt.hash on signup, bcrypt.compare on
                       |              login, role always defaults to member)
                       |
-Repository        usersRepository   <-- also used by attachUser, and by
-                      |                 postListingService to look up admin role
+Repository        usersRepository   <-- also used by attachUser, by
+                      |                 postListingService to look up admin role,
+                      |                 and by postListingService + searchService
+                      |                 to get poster emails (findEmailsByIds)
                       |
 Model             models/userModel.js (User: email, passwordHash,
                       |                role member or admin, default member)
