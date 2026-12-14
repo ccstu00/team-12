@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
-    "start": "node server.js",
+    "start": "node --env-file=.env server.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./public/output.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./public/output.css --watch",
     "seed": "node --env-file=.env seed.js"
