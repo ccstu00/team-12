@@ -1,10 +1,23 @@
-## Sprint 00: 
+## Sprint 0:
+
 No AI used.
-## Sprint 01: 
+
+## Sprint 1:
+
 No AI used.
-## Sprint 02: 
+
+## Sprint 2:
+
 No AI used.
-## Sprint 03: 
+
+## Sprint 3:
+
 Used Claude to summarize unit material. Claude produced a summary on the unit material (I won't paste here because that would be a lot of summaries)
-## Sprint 04: 
+
+## Sprint 4:
+
 Used Claude to summarize unit material. Claude produced a summary on the unit material
+
+## Sprint 5:
+
+Project: Recorded Video Demonstration: No AI used.
