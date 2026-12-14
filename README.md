@@ -15,7 +15,7 @@ HOW TO RUN LOCALLY:
 
 PREREQUISITES:
 
-- Node.js 18 or newer (You can check this with `node -v`)
+- Node.js 20.6 or newer (You can check this with `node -v`)
 - Git
 
 In your terminal:
