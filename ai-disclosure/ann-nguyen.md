@@ -20,4 +20,5 @@ Used AI and express session GitHub documentation to adapt the authentication con
 
 ## Sprint 5:
 
+Used AI to review architecture diagram for poster for accuracy. No AI used on any other part of sprint 5.
 Project: Recorded Video Demonstration: No AI used.
