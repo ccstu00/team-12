@@ -325,4 +325,20 @@ describe("authorization", () => {
     const result = await listEntriesForPage(undefined);
     expect(result[0].canChange).toBe(false);
   });
+
+  test("listEntriesForPage fills in ownerEmail from the poster's account", async () => {
+    getAll.mockResolvedValue([existingEntry]);
+    usersRepository.findEmailsByIds.mockResolvedValueOnce([
+      { _id: { toString: () => "alice-id" }, email: "alice@umass.edu" },
+    ]);
+    const result = await listEntriesForPage(undefined);
+    expect(result[0].ownerEmail).toBe("alice@umass.edu");
+  });
+
+  test("listEntriesForPage leaves ownerEmail undefined when the owner is not found", async () => {
+    getAll.mockResolvedValue([existingEntry]);
+    usersRepository.findEmailsByIds.mockResolvedValueOnce([]);
+    const result = await listEntriesForPage(undefined);
+    expect(result[0].ownerEmail).toBeUndefined();
+  });
 });

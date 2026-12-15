@@ -10,6 +10,7 @@ jest.unstable_mockModule("../repositories/usersRepository.js", () => ({
 
 const { searchListings } = await import("../services/searchService.js");
 const { getAll } = await import("../repositories/searchRepository.js");
+const { findEmailsByIds } = await import("../repositories/usersRepository.js");
 
 const listings = [
   { _id: "1", listing: "Sand Wedge", amount: 15, description: "barely used" },
@@ -44,4 +45,26 @@ test("searchListings matches the description", async () => {
   const result = await searchListings("math");
   expect(result.ok).toBe(true);
   expect(result.value.map((entry) => entry.listing)).toEqual(["Calc Tutoring"]);
+});
+
+test("searchListings fills in ownerEmail from the poster's account", async () => {
+  getAll.mockResolvedValueOnce([
+    { ...listings[0], ownerId: { toString: () => "alice-id" } },
+  ]);
+  findEmailsByIds.mockResolvedValueOnce([
+    { _id: { toString: () => "alice-id" }, email: "alice@umass.edu" },
+  ]);
+  const result = await searchListings("wedge");
+  expect(result.ok).toBe(true);
+  expect(result.value[0].ownerEmail).toBe("alice@umass.edu");
+});
+
+test("searchListings leaves ownerEmail undefined for a listing with no owner", async () => {
+  getAll.mockResolvedValueOnce(listings);
+  findEmailsByIds.mockResolvedValueOnce([]);
+  const result = await searchListings("");
+  expect(result.ok).toBe(true);
+  expect(result.value.every((entry) => entry.ownerEmail === undefined)).toBe(
+    true,
+  );
 });
