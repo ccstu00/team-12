@@ -20,4 +20,8 @@ Used Claude to summarize unit material. Claude produced a summary on the unit ma
 
 ## Sprint 5:
 
-Project: Recorded Video Demonstration: No AI used.
+Recorded Video Demonstration: No AI used.
+
+Poster: No AI used.
+
+README: No AI used.
