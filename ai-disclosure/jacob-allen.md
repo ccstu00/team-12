@@ -22,4 +22,12 @@ Just showed Claude the system diagram against our file structure to make sure ev
 
 Showed CLaude postListing.ejs with the ownerEmail entry added in the description. Checked if it was okay and if there was a way to make the email clickable and was able to make the email clickable with 'mailto:'. But it didn't even work so I reverted back to original just plain text for the email.
 
-Project: Recorded Video Demonstration: No AI used.
+### Project: 
+
+Recorded Video Demonstration: No AI used.
+
+Poster: No AI used.
+
+README: No AI used.
+
+Individual Reflection: No AI used.
